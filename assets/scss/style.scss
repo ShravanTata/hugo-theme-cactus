@@ -1,8 +1,9 @@
-@import "variables";
-@import "util";
-@import "mixins";
-@import "extend";
-@import "fonts";
+@use "sass:meta";
+@use "variables" as *;
+@use "util" as *;
+@use "mixins" as *;
+@use "extend" as *;
+@use "fonts" as *;
 
 *,
 *:before,
@@ -31,8 +32,6 @@ body {
   flex: 1;
 
   @include antialias();
-
-  @extend $base-style !optional;
 }
 .content {
   position: relative;
@@ -131,19 +130,19 @@ body {
   }
 }
 
-@import "partial/header";
-@import "partial/post/actions_desktop";
-@import "partial/post/actions_mobile";
-@import "partial/index";
-@import "partial/article";
-@import "partial/archive";
-@import "partial/comments";
-@import "partial/footer";
-@import "partial/pagination";
-@import "partial/search";
-@import "partial/tags";
-@import "partial/tooltip";
-@import "partial/categories";
+@include meta.load-css("partial/header");
+@include meta.load-css("partial/post/actions_desktop");
+@include meta.load-css("partial/post/actions_mobile");
+@include meta.load-css("partial/index");
+@include meta.load-css("partial/article");
+@include meta.load-css("partial/archive");
+@include meta.load-css("partial/comments");
+@include meta.load-css("partial/footer");
+@include meta.load-css("partial/pagination");
+@include meta.load-css("partial/search");
+@include meta.load-css("partial/tags");
+@include meta.load-css("partial/tooltip");
+@include meta.load-css("partial/categories");
 
 pre {
   overflow-x: auto;
